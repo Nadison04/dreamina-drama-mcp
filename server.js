@@ -163,6 +163,12 @@ function createAppServer() {
     const pathname = urlObj.pathname;
 
     try {
+      if (pathname === '/favicon.ico' && req.method === 'GET') {
+        res.writeHead(204);
+        res.end();
+        return;
+      }
+
       // 1. Health & live metadata
       if (pathname === '/healthz' && req.method === 'GET') {
         sendJson(res, 200, {

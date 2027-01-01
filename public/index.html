@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Dreamina Drama MCP Connector — Dola &amp; Desktop Setup</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23181715'/%3E%3Ctext x='18' y='23' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='700' font-size='14'%3EDD%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #f7f5f0;
@@ -252,12 +253,14 @@
 
     .setup-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 24px;
+      align-items: start;
       margin-bottom: 32px;
     }
 
     .setup-block {
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -277,6 +280,7 @@
 
     .kv-table {
       width: 100%;
+      table-layout: fixed;
       border-collapse: collapse;
       margin-top: 16px;
       font-size: 14px;
@@ -288,10 +292,11 @@
       padding: 10px 12px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
+      overflow-wrap: anywhere;
     }
 
     .kv-table th {
-      width: 36%;
+      width: 34%;
       color: var(--ink-secondary);
       font-weight: 500;
     }
@@ -307,11 +312,12 @@
       background: var(--surface-subtle);
       padding: 2px 6px;
       border-radius: 5px;
-      word-break: break-all;
+      overflow-wrap: anywhere;
     }
 
     pre {
       margin: 16px 0 0;
+      max-width: 100%;
       padding: 16px;
       border-radius: 10px;
       background: #1c1b18;
@@ -348,11 +354,12 @@
 
     .tool-list {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
     .tool-row {
+      min-width: 0;
       padding: 16px;
       border-radius: 10px;
       background: var(--surface-subtle);
@@ -364,6 +371,7 @@
       font-weight: 650;
       color: var(--ink);
       margin-bottom: 4px;
+      overflow-wrap: anywhere;
     }
 
     .tool-desc {
@@ -376,7 +384,7 @@
       .hero,
       .setup-grid,
       .tool-list {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       h1 {
         font-size: 28px;
@@ -387,11 +395,16 @@
       .shell {
         padding: 24px 16px 32px;
       }
+      .setup-block,
+      .primary-panel,
+      .catalog-section {
+        padding: 16px;
+      }
       .url-box {
         flex-direction: column;
       }
       .metrics {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       }
     }
   </style>

@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+vendor-bin/
+.dreamina/
+.firebaserc
+*.log
+.DS_Store

@@ -1,0 +1,37 @@
+{
+  "name": "dreamina-drama-mcp",
+  "version": "1.0.0",
+  "description": "Model Context Protocol (MCP) connector for Dreamina Short-Drama Studio (dreamina-novel) — STDIO and Streamable HTTP support for Dola, Claude, OpenFilm, and MCP clients.",
+  "license": "MIT",
+  "main": "server.js",
+  "bin": {
+    "dreamina-drama-mcp": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "public/",
+    "server.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node server.js --http",
+    "stdio": "node bin/cli.js --stdio",
+    "test": "node --test test/mcp.test.js"
+  },
+  "keywords": [
+    "dreamina",
+    "dreamina-drama",
+    "dreamina-novel",
+    "mcp",
+    "model-context-protocol",
+    "dola",
+    "short-drama",
+    "seedance",
+    "seedream"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

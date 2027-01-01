@@ -19,12 +19,13 @@ Runs directly on your Windows PC or Mac using your local OS keyring Dreamina log
 | **Transport type** | `STDIO` |
 | **Instruction** | `npx` |
 | **Parameter 1** | `-y` |
-| **Parameter 2** | `github:Nadison04/dreamina-drama-mcp` |
+| **Parameter 2** | `--allow-git=all` |
+| **Parameter 3** | `github:Nadison04/dreamina-drama-mcp` |
 | **Environment variables** | *(Leave empty)* |
 
 3. Click **Save**, open **Manage → Connectors**, and click **Install / Enable** on `dreamina-drama-mcp`.
 
-*(To verify locally in Terminal or PowerShell before saving: `npx -y github:Nadison04/dreamina-drama-mcp --version`)*
+*(To verify locally in Terminal or PowerShell before saving: `npx -y --allow-git=all github:Nadison04/dreamina-drama-mcp --version`)*
 
 ---
 
@@ -53,7 +54,7 @@ Dola will call `dreamina_status` → `dreamina_login_start`, hand you the offici
   "mcpServers": {
     "dreamina-drama": {
       "command": "npx",
-      "args": ["-y", "github:Nadison04/dreamina-drama-mcp"]
+      "args": ["-y", "--allow-git=all", "github:Nadison04/dreamina-drama-mcp"]
     }
   }
 }
